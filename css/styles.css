@@ -5754,3 +5754,8 @@ body.di-page-public-sector .di-inline-d462248a40 { margin-top:0; }
 /* L15b. EXACT SOLUTION TECHNOLOGY BACKGROUND MAPPING */
 .bg-d365cs{background-color:#263a55;background-image:url('../assets/tech-bg-d365.jpg')}
 /* batch2-bg-alias:end */
+
+/* marquee-mobile-fix:start */
+.trusted{min-width:0;max-width:100%}
+.trusted .marquee{min-width:0;max-width:100%;width:100%;overflow:hidden}
+/* marquee-mobile-fix:end */
