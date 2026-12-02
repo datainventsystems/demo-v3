@@ -5759,3 +5759,11 @@ body.di-page-public-sector .di-inline-d462248a40 { margin-top:0; }
 .trusted{min-width:0;max-width:100%}
 .trusted .marquee{min-width:0;max-width:100%;width:100%;overflow:hidden}
 /* marquee-mobile-fix:end */
+
+/* cert-badges-6-4:start */
+#microsoft .about-badges{display:flex !important;flex-wrap:wrap;justify-content:center;gap:28px 30px;grid-template-columns:none}
+#microsoft .about-badges > *{flex:0 0 calc((100% - 150px) / 6);max-width:calc((100% - 150px) / 6);display:flex;justify-content:center}
+#microsoft .about-badges img{width:100%;max-width:170px;height:auto}
+@media(max-width:900px){#microsoft .about-badges > *{flex-basis:calc((100% - 60px) / 3);max-width:calc((100% - 60px) / 3)}}
+@media(max-width:560px){#microsoft .about-badges > *{flex-basis:calc((100% - 30px) / 2);max-width:calc((100% - 30px) / 2)}}
+/* cert-badges-6-4:end */
