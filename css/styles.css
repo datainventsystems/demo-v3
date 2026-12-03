@@ -5009,11 +5009,15 @@ section.why .why-card .wc-receipt{ max-width:56ch; margin-top:18px; padding-top:
 @media(prefers-reduced-motion:reduce){ .d3-pulse{ display:none; } .d3-halo{ animation:none; } }
 @media(max-width:640px){
   .d3-ring{ display:none; }
-  .d3-hero-list{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .d3-hero-list{ display:none; grid-template-columns:1fr 1fr; gap:12px; }
   .d3-hero-list > div{ padding:16px; border-radius:14px; background:#26292c; border:1px solid rgba(255,255,255,.12); }
   .d3-hero-list b{ display:block; font:700 13px 'Inter',sans-serif; color:#fff; }
   .d3-hero-list ul{ list-style:none; margin:10px 0 0; padding:0; }
   .d3-hero-list li{ font-size:13px; line-height:1.7; color:rgba(255,255,255,.72); }
+
+  /* di-d365-mobile-orbit-sizing */
+  .d3-hero-visual { width:100%; max-width:100%; min-width:0; margin-inline:auto; }
+  .d3-hero-visual .d3-ring { display:block; width:100%; max-width:100%; height:auto; }
 }
 /* logo tiles (fall back to initials until the logo file is uploaded) */
 .d3-logo{ flex:none; display:inline-grid; place-items:center; width:46px; height:46px; border-radius:12px; background:#fff; border:1px solid #e6e9ec; }
@@ -5796,11 +5800,9 @@ body.di-page-public-sector .di-inline-d462248a40 { margin-top:0; }
 }
 
 @media (max-width: 700px) {
-  /* N1: Dynamics 365 hero - orbit scales to fit, app lists stack below */
-  .d3-hero-visual, .d3-herovisual { max-width: 100%; width: 100%; min-width: 0; overflow: visible; }
-  .d3-hero-visual svg, .d3-herovisual svg { width: 100%; max-width: 100%; height: auto; }
-  .d3-hero-list { display: grid !important; grid-template-columns: 1fr !important; gap: 16px; width: 100%;
-                   position: static !important; transform: none !important; margin-top: 16px; }
-  .d3-hero-list > * { width: 100%; min-width: 0; max-width: 100%; }
+  /* N1: Dynamics 365 hero - lists hidden as on desktop, orbit fits */
+  .d3-hero-list { display: none !important; }
+  .d3-hero-visual { display: block !important; width: 100%; max-width: 100%; min-width: 0; margin: 0 auto; }
+  .d3-hero-visual svg { display: block; width: 100%; max-width: 100%; height: auto; }
 }
 /* mobile-audit-fixes:end */
