@@ -5847,3 +5847,72 @@ body.di-page-public-sector .di-inline-d462248a40 { margin-top:0; }
   }
 }
 /* DI-AUDIT-FIVE-END */
+
+/* DI-M3-L3-REFINE-START */
+@media (max-width: 900px) {
+  /* M3: clickable dot remains 44x44; progress paint stays on a 26x4 strip. */
+  .story-dots button {
+    position: relative; width: 44px !important; height: 44px !important;
+    min-width: 44px; min-height: 44px; box-sizing: border-box;
+    background: transparent !important; border: 0; border-radius: 0 !important;
+    padding: 0; overflow: hidden;
+  }
+  .story-dots button::before {
+    content: ""; position: absolute; top: 20px; left: 9px;
+    width: 26px; height: 4px; border-radius: 2px;
+    background: rgba(255,255,255,.38); pointer-events: none;
+  }
+  .story-dots button::after {
+    content: ""; position: absolute; top: 20px; left: 9px;
+    width: 26px; height: 4px; border-radius: 2px;
+    background: #e47b2b; pointer-events: none;
+    transform-origin: left center; transform: scaleX(0);
+  }
+  .story-dots button.active::after {
+    animation: di-story-progress var(--di-story-duration, 6s) linear forwards;
+  }
+  @keyframes di-story-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* L3: Civic Cloud only. Keep horizontal swipe and show the same thin
+     bottom scroll track used by the other mobile in-page navs. */
+  .bc-jump-links {
+    -webkit-mask-image: none !important; mask-image: none !important;
+    overflow-x: auto; overflow-y: hidden; scrollbar-width: thin;
+    scrollbar-color: #929292 transparent;
+    padding-bottom: 7px;
+  }
+  .bc-jump-links::-webkit-scrollbar { height: 3px; display: block; }
+  .bc-jump-links::-webkit-scrollbar-track { background: transparent; }
+  .bc-jump-links::-webkit-scrollbar-thumb { background: #929292; border-radius: 3px; }
+}
+/* DI-M3-L3-REFINE-END */
+
+/* DI-M3-L3-PRECISE-START */
+@media (max-width: 900px) {
+  /* M3: preserve 44px real hit area, but keep original dotfill on 26x4 strip */
+  .story-dots button { width:44px !important; height:44px !important; min-width:44px;
+    min-height:44px; padding:0; background:transparent !important;
+    border:0; border-radius:0 !important; overflow:hidden; position:relative; }
+  .story-dots button::before { content:""; position:absolute; left:9px; top:20px;
+    width:26px; height:4px; border-radius:99px; background:rgba(255,255,255,.25);
+    pointer-events:none; }
+  .story-dots button.active::before { background:rgba(255,255,255,.25); }
+  .story-dots button::after { content:none !important; animation:none !important; }
+  .story-dots button.active::after { content:"" !important; position:absolute !important;
+    inset:auto !important; left:9px !important; top:20px !important;
+    width:26px !important; height:4px !important; border-radius:99px;
+    background:var(--brand-orange,#e47b2b) !important;
+    transform-origin:left center; transform:scaleX(0);
+    animation:dotfill var(--dur,6s) linear forwards !important; pointer-events:none; }
+  /* L3: explicit Civic-only track, independent of hidden native scrollbars */
+  .bc-page .bc-jump-links { mask-image:none !important; -webkit-mask-image:none !important;
+    padding-bottom:0 !important; }
+  .bc-page .bc-product-row { position:relative; padding-bottom:8px; }
+  .bc-page .di-civic-scroll-track { position:absolute; bottom:0; left:0; right:0;
+    height:3px; background:#e0e0e0; overflow:hidden; pointer-events:none; }
+  .bc-page .di-civic-scroll-thumb { height:100%; background:#929292;
+    width:35%; transform:translateX(0); }
+}
+@media (min-width: 901px) { .di-civic-scroll-track { display:none !important; } }
+/* DI-M3-L3-PRECISE-END */
+
