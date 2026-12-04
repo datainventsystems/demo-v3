@@ -5916,3 +5916,11 @@ body.di-page-public-sector .di-inline-d462248a40 { margin-top:0; }
 @media (min-width: 901px) { .di-civic-scroll-track { display:none !important; } }
 /* DI-M3-L3-PRECISE-END */
 
+/* DI-BOOK-DEMO-MOBILE-GAP-START */
+@media (max-width: 560px) {
+  .demo-form .field-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+/* DI-BOOK-DEMO-MOBILE-GAP-END */
