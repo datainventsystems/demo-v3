@@ -5806,3 +5806,44 @@ body.di-page-public-sector .di-inline-d462248a40 { margin-top:0; }
   .d3-hero-visual svg { display: block; width: 100%; max-width: 100%; height: auto; }
 }
 /* mobile-audit-fixes:end */
+
+/* DI-AUDIT-FIVE-START */
+@media (max-width: 900px) {
+  /* M2: exact form inputs; retain existing layout and widths */
+  .demo-form .field-input, .foot-news input[type="email"],
+  .di-nl-wrap .foot-news input { font-size: 16px !important; }
+
+  /* M3: enlarge the real control box, keep the visible 26x4 indicator */
+  .story-dots { gap: 0 !important; }
+  .story-dots button {
+    box-sizing: border-box; width: 44px !important; height: 44px !important;
+    min-width: 44px; min-height: 44px; border-radius: 0 !important;
+    background: transparent !important; overflow: visible !important;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .story-dots button::before {
+    content: ""; display: block; width: 26px; height: 4px;
+    border-radius: 99px; background: rgba(255,255,255,.35);
+  }
+  .story-dots button.active::before { background: #fff; }
+  .story-dots button::after { pointer-events: none; }
+
+  /* N2: remove the fixed 245px minimum on Civic Cloud benefit cards */
+  #modernize .bc-benefits.is-three > .bc-benefit-card {
+    min-height: 0 !important; height: auto !important;
+  }
+
+  /* L2: real clickable areas, scoped to known breadcrumb and legal links */
+  .demo-crumb a, .bc-crumb a, .phero-crumb a, .mfg-crumb a,
+  footer [class*="legal"] a, footer [class*="bottom"] a {
+    display: inline-flex; align-items: center; min-height: 44px;
+    padding-block: 10px; box-sizing: border-box;
+  }
+
+  /* L3: visible scroll cue on actual horizontal navigation */
+  .bc-jump-links, .solution-local-links {
+    -webkit-mask-image: linear-gradient(to right,#000 0%,#000 88%,transparent 100%);
+    mask-image: linear-gradient(to right,#000 0%,#000 88%,transparent 100%);
+  }
+}
+/* DI-AUDIT-FIVE-END */
