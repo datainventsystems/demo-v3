@@ -193,7 +193,25 @@ function cvShow(id){document.querySelectorAll('.cv-tab').forEach(function(x){var
 document.querySelectorAll('.cv-tab').forEach(function(t){t.addEventListener('click',function(){cvShow(t.dataset.cv)})});
 document.querySelectorAll('.cv-next').forEach(function(b){b.addEventListener('click',function(){cvShow(b.dataset.next)})});
 var faq=document.querySelectorAll('.bc-careers-faq details.faq-item');faq.forEach(function(item){item.addEventListener('toggle',function(){if(!item.open)return;faq.forEach(function(o){if(o!==item)o.open=false})})});
-var links=[].slice.call(document.querySelectorAll('.bc-jump-links a'));
+/* DI-CIVIC-SCROLL-TRACK-START */
+  (function(){
+    var nav=document.querySelector('.bc-page .bc-jump-links');
+    if(!nav || !nav.parentElement || nav.parentElement.querySelector('.di-civic-scroll-track'))return;
+    var track=document.createElement('div');track.className='di-civic-scroll-track';track.setAttribute('aria-hidden','true');
+    var thumb=document.createElement('div');thumb.className='di-civic-scroll-thumb';track.appendChild(thumb);
+    nav.parentElement.appendChild(track);
+    function update(){
+      var max=nav.scrollWidth-nav.clientWidth;
+      var ratio=max>0?nav.clientWidth/nav.scrollWidth:1;
+      track.style.display=max>1?'':'none';
+      thumb.style.width=(ratio*100)+'%';
+      thumb.style.transform='translateX('+ (max>0?nav.scrollLeft/max*(1/ratio-1)*100:0)+'%)';
+    }
+    nav.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);
+    requestAnimationFrame(update);
+  })();
+  /* DI-CIVIC-SCROLL-TRACK-END */
+  var links=[].slice.call(document.querySelectorAll('.bc-jump-links a'));
 var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
 function spy(){var y=window.scrollY+140,cur=-1;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});links.forEach(function(a,i){a.classList.toggle('active',i===cur)});var a=links[cur];if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){a.parentNode.scrollLeft=a.offsetLeft-24}}
 window.addEventListener('scroll',spy,{passive:true});window.addEventListener('resize',spy);spy();
